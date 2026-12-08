@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCEXPERT — Sklep z elektroniką (Wersja demonstracyjna)</title>
+  <style>
+    :root {
+      --bg-main: #0e0f11;
+      --bg-header: #16181c;
+      --bg-card: #1c1f24;
+      --bg-card-hover: #24282f;
+      --bg-input: #252830;
+      --border-color: #2f343d;
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --accent: #e5e7eb;
+      --accent-dark: #111317;
+      --badge-bg: #2e333d;
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    /* Pasek informacyjny demo */
+    .demo-banner {
+      background: #23272f;
+      color: var(--text-secondary);
+      text-align: center;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    /* Nawigacja */
+    header {
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #ffffff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      background: #ffffff;
+      color: #0e0f11;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 18px;
+    }
+
+    .search-bar {
+      flex: 1;
+      max-width: 540px;
+      display: flex;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-bar input:focus {
+      border-color: #6b7280;
+    }
+
+    .cart-btn {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.2s;
+    }
+
+    .cart-btn:hover {
+      background: #303540;
+    }
+
+    .cart-count {
+      background: #ffffff;
+      color: #0e0f11;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Pasek kategorii */
+    .categories-bar {
+      background: #131518;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .categories-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+    }
+
+    .cat-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .cat-btn:hover {
+      color: #ffffff;
+      background: var(--bg-input);
+    }
+
+    .cat-btn.active {
+      background: #ffffff;
+      color: #0e0f11;
+      font-weight: 600;
+    }
+
+    /* Główna zawartość */
+    main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    /* Baner powitalny */
+    .hero {
+      background: linear-gradient(135deg, #1f232a 0%, #14161a 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 32px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 600px;
+      font-size: 15px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+
+    .results-info {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .sort-select {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    /* Siatka produktów */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, background 0.2s, border-color 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      background: var(--bg-card-hover);
+      border-color: #4b5563;
+    }
+
+    .product-img-wrap {
+      width: 100%;
+      height: 195px;
+      background: #141619;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(17, 19, 23, 0.85);
+      border: 1px solid var(--border-color);
+      color: #e5e7eb;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .product-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-brand {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .product-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .product-specs {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+      gap: 10px;
+    }
+
+    .product-price {
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .add-btn {
+      background: #ffffff;
+      color: #0e0f11;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .add-btn:hover {
+      opacity: 0.88;
+    }
+
+    /* Koszyk (panel boczny) */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      justify-content: flex-end;
+      z-index: 200;
+    }
+
+    .cart-overlay.open {
+      display: flex;
+    }
+
+    .cart-drawer {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-header);
+      border-left: 1px solid var(--border-color);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .close-cart {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-item-info h4 {
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .cart-item-info p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: #ffffff;
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .cart-footer {
+      border-top: 1px solid var(--border-color);
+      padding-top: 16px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: #ffffff;
+      color: #0e0f11;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .checkout-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .order-msg {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 6px;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid var(--success);
+      color: #86efac;
+      font-size: 13px;
+      display: none;
+    }
+
+    footer {
+      background: var(--bg-header);
+      border-top: 1px solid var(--border-color);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-banner">
+    PCEXPERT — Projekt demonstracyjny sklepu elektronicznego (zamówienia mają charakter wyłącznie testowy).
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo"><span>PC</span>EXPERT</a>
+
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Szukaj sprzętu (np. Ryzen, iPhone, Logitech, PlayStation, Sony)..." />
+      </div>
+
+      <button class="cart-btn" id="openCartBtn">
+        Koszyk <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+
+    <div class="categories-bar">
+      <div class="categories-container" id="categoriesContainer">
+        <button class="cat-btn active" data-cat="Wszystkie">Wszystkie</button>
+        <button class="cat-btn" data-cat="Smartfony">Smartfony</button>
+        <button class="cat-btn" data-cat="Podzespoły PC">Podzespoły PC</button>
+        <button class="cat-btn" data-cat="Gaming i Konsole">Gaming i Konsole</button>
+        <button class="cat-btn" data-cat="Peryferia">Peryferia</button>
+        <button class="cat-btn" data-cat="Foto i Wideo">Foto i Wideo</button>
+        <button class="cat-btn" data-cat="Audio">Audio</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Technologia w ciemnej odsłonie</h1>
+        <p>Komputery, podzespoły AMD Ryzen, smartfony Apple, Samsung, Redmi i Motorola, konsole PlayStation oraz sprzęt foto i gamingowy w jednym miejscu.</p>
+      </div>
+    </section>
+
+    <div class="controls-row">
+      <div class="results-info" id="resultsInfo">Wyświetlanie produktów: 16</div>
+      <select class="sort-select" id="sortSelect">
+        <option value="default">Sortowanie: Domyślne</option>
+        <option value="price-asc">Cena: od najniższej</option>
+        <option value="price-desc">Cena: od najwyższej</option>
+        <option value="name-asc">Nazwa: A–Z</option>
+      </select>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <!-- Panel boczny koszyka -->
+  <div class="cart-overlay" id="cartOverlay">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3>Twój koszyk (Demo)</h3>
+        <button class="close-cart" id="closeCartBtn">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div class="total-row">
+          <span>Suma:</span>
+          <span id="cartTotal">0,00 zł</span>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn" disabled>Złóż zamówienie testowe</button>
+        <div class="order-msg" id="orderMsg">
+          Zamówienie demonstracyjne zostało zapisane lokalnie w przeglądarce. Żadna płatność nie została pobrana.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 PCEXPERT — Strona pokazowa stworzona w celach edukacyjnych / portfolio. Zdjęcia poglądowe: Unsplash.
+  </footer>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        brand: "AMD",
+        name: "AMD Ryzen 7 7800X3D",
+        category: "Podzespoły PC",
+        price: 1699,
+        badge: "Bestseller PC",
+        specs: "8 rdzeni, 16 wątków, 4.2 GHz (Boost 5.0 GHz), Socket AM5, 96 MB cache 3D V-Cache",
+        img: "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 2,
+        brand: "Sony PlayStation",
+        name: "Konsola PlayStation 5 Slim 1TB",
+        category: "Gaming i Konsole",
+        price: 2299,
+        badge: "Konsola",
+        specs: "Dysk SSD 1 TB, napęd Ultra HD Blu-ray, kontroler bezprzewodowy DualSense w zestawie",
+        img: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 3,
+        brand: "Apple",
+        name: "Apple iPhone 16 Pro 256GB Tytan Czarny",
+        category: "Smartfony",
+        price: 5799,
+        badge: "Flagowiec",
+        specs: "Ekran 6.3\" Super Retina XDR 120Hz, czip A18 Pro, potrójny aparat 48 MP, USB-C",
+        img: "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 4,
+        brand: "Samsung",
+        name: "Samsung Galaxy S24 Ultra 5G 12/256GB",
+        category: "Smartfony",
+        price: 4999,
+        badge: "Rysik S Pen",
+        specs: "Ekran 6.8\" Dynamic AMOLED 2X, Snapdragon 8 Gen 3, aparat 200 MP, bateria 5000 mAh",
+        img: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 5,
+        brand: "Xiaomi Redmi",
+        name: "Xiaomi Redmi Note 13 Pro 5G 8/256GB",
+        category: "Smartfony",
+        price: 1299,
+        badge: "Dobry wybór",
+        specs: "Ekran 6.67\" AMOLED 120Hz, aparat 200 MP OIS, szybkie ładowanie 67W, Dual SIM",
+        img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 6,
+        brand: "Motorola",
+        name: "Motorola Edge 50 Pro 12/512GB Czarna",
+        category: "Smartfony",
+        price: 2199,
+        badge: "125W TurboPower",
+        specs: "Ekran 6.7\" pOLED 144Hz, Snapdragon 7 Gen 3, wodoodporność IP68, ładowarka 125W",
+        img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 7,
+        brand: "Logitech G",
+        name: "Logitech G Pro X Superlight 2 Czarna",
+        category: "Peryferia",
+        price: 629,
+        badge: "Esport",
+        specs: "Mysz bezprzewodowa LIGHTSPEED, waga 60g, sensor HERO 2 32000 DPI, przełączniki optyczne",
+        img: "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 8,
+        brand: "Logitech",
+        name: "Logitech MX Master 3S Grafitowa",
+        category: "Peryferia",
+        price: 449,
+        badge: "Biuro / Praca",
+        specs: "Ciche kliknięcia, sensor 8000 DPI działający na szkle, kółko MagSpeed, USB-C / Bluetooth",
+        img: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 9,
+        brand: "Sony",
+        name: "Aparat bezlusterkowy Sony Alpha A7 IV (Body)",
+        category: "Foto i Wideo",
+        price: 9899,
+        badge: "Pełna klatka",
+        specs: "Matryca Exmor R CMOS 33 MP, wideo 4K 60p 10-bit, stabilizacja 5-osiowa, Real-time Eye AF",
+        img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 10,
+        brand: "GoPro / Kamera sportowa",
+        name: "Kamera sportowa 4K Ultra HD Action Cam",
+        category: "Foto i Wideo",
+        price: 1599,
+        badge: "Wodoodporna",
+        specs: "Nagrywanie 5.3K 60fps, zaawansowana stabilizacja obrazu, dwa ekrany LCD, obudowa do 10m",
+        img: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 11,
+        brand: "Sony",
+        name: "Słuchawki bezprzewodowe Sony WH-1000XM5",
+        category: "Audio",
+        price: 1349,
+        badge: "Top ANC",
+        specs: "Aktywna redukcja hałasu ANC, czas pracy do 30h, kodek LDAC, 8 mikrofonów do rozmów",
+        img: "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 12,
+        brand: "NVIDIA / RTX",
+        name: "Karta graficzna GeForce RTX 4070 SUPER 12GB",
+        category: "Podzespoły PC",
+        price: 2799,
+        badge: "DLSS 3.5",
+        specs: "12 GB GDDR6X, szyna 192-bit, Ray Tracing, chłodzenie 3 wentylatory, HDMI 2.1 + 3x DP",
+        img: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 13,
+        brand: "AMD",
+        name: "Procesor AMD Ryzen 5 7600",
+        category: "Podzespoły PC",
+        price: 849,
+        badge: "Opłacalny",
+        specs: "6 rdzeni, 12 wątków, taktowanie do 5.1 GHz, TDP 65W, chłodzenie Wraith Stealth w komplecie",
+        img: "https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 14,
+        brand: "Logitech G",
+        name: "Klawiatura mechaniczna Logitech G Pro TKL",
+        category: "Peryferia",
+        price: 499,
+        badge: "Mechaniczna",
+        specs: "Format Tenkeyless bez bloku numerycznego, przełączniki GX Blue, podświetlenie LIGHTSYNC RGB",
+        img: "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 15,
+        brand: "Sony PlayStation",
+        name: "Kontroler Sony DualSense Czarny (Midnight Black)",
+        category: "Gaming i Konsole",
+        price: 319,
+        badge: "Akcesorium PS5",
+        specs: "Efekty dotykowe, adaptacyjne spusty, wbudowany mikrofon, łączność Bluetooth / USB-C",
+        img: "https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 16,
+        brand: "PCEXPERT Build",
+        name: "Komputer Gamingowy PCEXPERT Ryzen 7 / RTX 4070",
+        category: "Podzespoły PC",
+        price: 6499,
+        badge: "Zestaw gotowy",
+        specs: "Ryzen 7 7800X3D, 32 GB DDR5 6000MHz, SSD 2TB NVMe, RTX 4070 Super, obudowa Mesh Black",
+        img: "https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    let currentCategory = "Wszystkie";
+    let searchQuery = "";
+    let sortBy = "default";
+    let cart = [];
+
+    const productsGrid = document.getElementById("productsGrid");
+    const resultsInfo = document.getElementById("resultsInfo");
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+    const categoriesContainer = document.getElementById("categoriesContainer");
+
+    const cartOverlay = document.getElementById("cartOverlay");
+    const openCartBtn = document.getElementById("openCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const cartItemsContainer = document.getElementById("cartItems");
+    const cartCount = document.getElementById("cartCount");
+    const cartTotal = document.getElementById("cartTotal");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    const orderMsg = document.getElementById("orderMsg");
+
+    function formatPrice(price) {
+      return price.toLocaleString("pl-PL", { minimumFractionDigits: 2 }) + " zł";
+    }
+
+    function renderProducts() {
+      let filtered = products.filter(p => {
+        const matchesCat = currentCategory === "Wszystkie" || p.category === currentCategory;
+        const q = searchQuery.toLowerCase();
+        const matchesSearch =
+          p.name.toLowerCase().includes(q) ||
+          p.brand.toLowerCase().includes(q) ||
+          p.specs.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (sortBy === "price-asc") {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortBy === "price-desc") {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (sortBy === "name-asc") {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      resultsInfo.textContent = `Wyświetlanie produktów: ${filtered.length}`;
+
+      if (filtered.length === 0) {
+        productsGrid.innerHTML = `<p style="color:#9ca3af; grid-column: 1/-1; padding: 30px 0;">Nie znaleziono produktów pasujących do kryteriów wyszukiwania.</p>`;
+        return;
+      }
+
+      productsGrid.innerHTML = filtered
+        .map(
+          p => `
+        <article class="product-card">
+          <div class="product-img-wrap">
+            <span class="product-badge">${p.badge}</span>
+            <img src="${p.img}" alt="${p.name}" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <div class="product-brand">${p.brand} &bull; ${p.category}</div>
+            <h2 class="product-title">${p.name}</h2>
+            <p class="product-specs">${p.specs}</p>
+            <div class="product-footer">
+              <div class="product-price">${formatPrice(p.price)}</div>
+              <button class="add-btn" onclick="addToCart(${p.id})">+ Do koszyka</button>
+            </div>
+          </div>
+        </article>
+      `
+        )
+        .join("");
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      orderMsg.style.display = "none";
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const index = cart.findIndex(item => item.id === id);
+      if (index === -1) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      cartCount.textContent = totalItems;
+      cartTotal.textContent = formatPrice(totalPrice);
+      checkoutBtn.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `<p style="color:#9ca3af; text-align:center; margin-top:40px;">Koszyk jest pusty.</p>`;
+        return;
+      }
+
+      cartItemsContainer.innerHTML = cart
+        .map(
+          item => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <h4>${item.name}</h4>
+            <p>${formatPrice(item.price)} / szt.</p>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    categoriesContainer.addEventListener("click", e => {
+      if (!e.target.classList.contains("cat-btn")) return;
+      document.querySelectorAll(".cat-btn").forEach(btn => btn.classList.remove("active"));
+      e.target.classList.add("active");
+      currentCategory = e.target.dataset.cat;
+      renderProducts();
+    });
+
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    sortSelect.addEventListener("change", e => {
+      sortBy = e.target.value;
+      renderProducts();
+    });
+
+    openCartBtn.addEventListener("click", () => {
+      cartOverlay.classList.add("open");
+    });
+
+    closeCartBtn.addEventListener("click", () => {
+      cartOverlay.classList.remove("open");
+    });
+
+    cartOverlay.addEventListener("click", e => {
+      if (e.target === cartOverlay) {
+        cartOverlay.classList.remove("open");
+      }
+    });
+
+    checkoutBtn.addEventListener("click", () => {
+      cart = [];
+      updateCartUI();
+      orderMsg.style.display = "block";
+    });
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
